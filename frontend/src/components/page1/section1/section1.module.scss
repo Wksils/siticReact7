@@ -1,0 +1,39 @@
+@use '../../style_layout.scss' as lm;
+
+section{
+    background-image: url('../../../assets/bacPage1.png');
+    background-size: cover;
+    @extend %base-layout;
+    height: 100vh;
+    flex-direction: column;
+    justify-content: start;
+    gap: 6%;
+    .container{
+        @include lm.container-layout(80%, 70%);
+        .right{
+            width: 45%;
+            height: 100%;
+            img{width: 100%;height: auto;}
+            display: flex;
+            justify-content: center;
+            align-items: center;
+        }
+        .left{
+            @include lm.container-layout-column(50%, 60%);
+            h4{
+                color: #A26100;
+                font-size: 3rem;
+            }
+            h1{font-size: 4rem;}
+            p{font-size: 1.3rem; color: #808080;}
+            button{
+                color: white;
+                background-color: #A26100;
+                border: none;
+                width: 35%;
+                font-size: 1.3rem;
+                height: 15%;
+            }
+        }
+    }
+}
