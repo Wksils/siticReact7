@@ -1,0 +1,31 @@
+@use '../../style_layout.scss' as lm;
+
+.section{
+    @extend %base-layout;
+    height: 100vh;
+    background-image: url('../../../assets/bacSect2Page1.png');
+    background-size: cover;
+    .container{
+        @include lm.container-layout(80%, 80%);
+        align-items: end;
+        justify-content: end;
+        .aboutUs{
+            --cut: 80px;
+            padding: 3% 5%;
+            @include lm.container-layout-column(45%, 50%);
+            h4{color: #E3C08D; font-size: 2.5rem;}
+            h2{font-size: 2.6rem; font-weight: 550;}
+            p{color: #808080; height: 50%; display: flex;
+            align-items: center; font-size: 1rem;}
+            a{color: #E3C08D;}
+            background-color: white;
+             clip-path: polygon(
+                0 0,                      
+                calc(100% - var(--cut)) 0,
+                100% var(--cut),        
+                100% 100%,               
+                0 100%   
+            );
+        }
+    }
+}

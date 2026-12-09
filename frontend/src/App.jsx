@@ -1,6 +1,6 @@
 import { BrowserRouter, Route, Routes } from 'react-router-dom'
 import './App.scss'
-import Page1 from './components/page1/section1/Section1.jsx'
+import Page1 from './pages/page1/page1'
 
 export default function App() {
 

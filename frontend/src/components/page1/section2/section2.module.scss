@@ -1,0 +1,65 @@
+@use '../../style_layout.scss' as lm;
+
+.section{
+    @extend %base-layout;
+    height: 100vh;
+    background-color: #0B0E11;
+    h4, h3{
+        color: #E3C08D;
+    }
+    h4{font-size: 2.7rem;}
+    p{color: #808080;}
+    h2{color: white; font-size: 3rem; font-weight: 550}
+    .container{
+        @include lm.container-layout-column(80%, 80%);
+        align-items: center;
+        .cards{
+            margin-top: 4%;
+            height: 75%;
+            display: grid;
+            grid-template-columns: repeat(2, 1fr);
+            gap: 5% 3%;
+            .card {
+                --cut: 50px; 
+                background-color: #182226;
+                padding: 10% 10%;
+                display: flex;
+                justify-content: space-between;
+                div{
+                    h3{font-size: 1.8rem; font-weight: 500}
+                    @include lm.container-layout-column(83%, 70%);
+                    align-self: center;
+                    p{font-size: 1.1rem;}
+                }
+                img{
+                    width: auto;
+                    height: 45%;
+                }
+            }
+            .card:nth-child(1),
+            .card:nth-child(4) {
+            clip-path: polygon(
+                var(--cut) 0,
+                100% 0,
+                100% calc(100% - var(--cut)),
+                calc(100% - var(--cut)) 100%,
+                0 100%,
+                0 var(--cut)
+            );
+            }
+
+            /* 2-я и 3-я карточки: срезаны верхний правый и нижний левый углы */
+            .card:nth-child(2),
+            .card:nth-child(3) {
+            clip-path: polygon(
+                0 0,
+                calc(100% - var(--cut)) 0,
+                100% var(--cut),
+                100% 100%,
+                var(--cut) 100%,
+                0 calc(100% - var(--cut))
+            );
+            }
+        }
+    }
+}

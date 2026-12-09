@@ -1,6 +1,6 @@
 @use '../../style_layout.scss' as lm;
 
-section{
+.section{
     background-image: url('../../../assets/bacPage1.png');
     background-size: cover;
     @extend %base-layout;
