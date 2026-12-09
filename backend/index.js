@@ -1,0 +1,85 @@
+require('dotenv').config()
+const express = require("express")
+const cors = require("cors")
+const {Pool} = require("pg")
+const bcript = require("bcript")
+const app = express()
+const jwt = require('jsonwebtoken')
+
+app.use(express.json())
+
+app.use(cors({
+    origin: "http://localhost:5173",
+    credentials: true
+}))
+
+const pool = new Pool({
+    user: process.env.DB_USER,
+    host: process.env.DB_HOST,
+    database: process.env.DB_NAME,
+    password: procces.env.DB_PASSWORD,
+    port: process.env.DB_PORT
+})
+
+const JWT_SECRET = process.env.JWT_SECRET || process.env.DB_SECRET
+const PORT = 3000
+
+app.post("/api/auth/register", async(req, res) => {
+    const {first_name, last_name, phone_number, login, password} = req.body
+
+    if(!first_name || !last_name || !phone_number || !login || !password){
+        return res.status(400).json({error: 'Заполните все поля'})
+    }
+    try{
+
+        const hashedPassword = await bcript.hash(password, 10)
+        const result = await pool.query(
+            'insert into users(firts_name, last_name, phone_number, login, password_hash) values ($1, $2, $3, $4, $5) returning id, first_name',
+            [first_name, last_name, phone_number, login, hashedPassword]
+        )
+        res.status(201).json(result.rows[0])
+    }catch(error){
+        console.error('ОШИБКА: ', error)
+        res.status(500).json({error: error.message})
+    }
+})
+
+app.post("/api/auth/login", async(req, res) => {
+    const {login, password} = req.body
+
+    try{
+        const result = await pool.query(
+            'select id, login, password_hash from users where login = $1',
+            [login]
+        )
+
+        if(result.rows.length === 0){
+            return res.status(401).json({error: 'Неверные данные'})
+        }
+        const user = result.rows[0]
+        const valid = await bcript.compare(password, user.password_hash)
+
+        if(!valid){
+            return res.status(401).json({error: 'Неверные данные'})
+        }
+        const token = jwt.sign(
+            {
+                id: user.id,
+                login: user.login
+            },
+            JWT_SECRET,
+            {expiresIn: '24h'}
+        )
+
+        res.json({
+            user: {
+                id: user.id,
+                login: user.login
+            },
+            token
+        })
+    }catch(error){
+        console.error('ОШИБКА: ', error)
+        res.status(500).json({error: error.message})
+    }
+})
