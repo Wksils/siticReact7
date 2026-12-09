@@ -1,0 +1,10 @@
+@use '../../components/style_layout.scss' as lm;
+
+.mainContainer{
+    @include lm.modal-container();
+    .container{
+        @include lm.container-layout-column(30%, 60%);
+        background-color: white;
+        border-radius: 20px;
+    }
+}
