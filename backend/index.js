@@ -98,6 +98,30 @@ app.get('/api/menu', async(req, res) => {
     }
 })
 
+app.post('/api/book_table', async(req, res) => {
+    const {name, phone_number, persons, date, time} = req.body
+
+    if(!name || !phone_number || !persons || !date || !time ){
+        res.status(400).json({error: 'Заполните все поля'})
+    }
+    try{
+        const result = await pool.query('insert into book_table(phone_number, persons, book_date, book_time, name) values ($1, $2, $3, $4, $5)', [phone_number, persons, date, time, name])
+        res.status(200).json(result.rows[0])
+
+    }catch(error){
+        res.status(500).json({error: `Server error: ${error.message}`})
+    }
+})
+
+app.get('/api/best_menu', async(req, res) =>{
+    try{
+        const result = await pool.query('select * from best_menu m left join menu_items i on m.id = i.id_menu')
+        res.json(result.rows)
+    }catch(error){
+        res.status(500).json({error:`Server error: ${error.message}`})
+    }
+})
+
 app.listen(PORT, () =>{
     console.log(`Server is running on pport ${PORT}`)
 })
