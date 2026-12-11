@@ -1,0 +1,40 @@
+@use '../../style_layout.scss' as lm;
+
+.section{
+    @extend %base-layout;
+    height: 100vh;
+    background-image: url('../../../assets/backP1Sect5.png');
+    background-size: cover;
+    .container{
+        @include lm.container-layout-column(80%, 80%);
+        justify-content: end;
+        .card{
+            width: 40%;
+            height: 85%;
+            background-color: white;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            .cardCont{
+                @include lm.container-layout-column(80%, 80%);
+                .menu{
+                    @include lm.container-layout-column(100%, 15%);
+                    div{
+                        @include lm.container-layout(100%, 60%);
+                        span{
+                            flex-grow: 1; 
+                            border-bottom: 1px dashed  #94a3b8; 
+                            height:50%;
+                            border-color: #E3C08D;
+                        }
+                        h3{
+                            font-size: 1.5rem;
+                        }
+                        .price{color: #E3C08D;}
+                    }
+                     p{font-size: 1.2rem; color: #808080;}
+                }
+            }
+        }
+    }
+}

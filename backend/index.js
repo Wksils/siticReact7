@@ -84,6 +84,20 @@ app.post("/api/auth/login", async(req, res) => {
     }
 })
 
+app.get('/api/menu', async(req, res) => {
+    const {type} = req.query;
+    try{
+        if(!type){
+            return res.json([]);
+        }
+        const types = type.split(',');
+        const result = await pool.query("select * from def_menu where type = any($1)", [types])
+        res.json(result.rows)
+    }catch(error){
+        res.status(500).json({error:`Server error: ${error.message}`})
+    }
+})
+
 app.listen(PORT, () =>{
     console.log(`Server is running on pport ${PORT}`)
 })
