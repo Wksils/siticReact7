@@ -2,7 +2,7 @@ require('dotenv').config()
 const express = require("express")
 const cors = require("cors")
 const {Pool} = require("pg")
-const bcript = require("bcript")
+const bcrypt = require("bcrypt")
 const app = express()
 const jwt = require('jsonwebtoken')
 
@@ -17,7 +17,7 @@ const pool = new Pool({
     user: process.env.DB_USER,
     host: process.env.DB_HOST,
     database: process.env.DB_NAME,
-    password: procces.env.DB_PASSWORD,
+    password: process.env.DB_PASSWORD,
     port: process.env.DB_PORT
 })
 
@@ -32,9 +32,9 @@ app.post("/api/auth/register", async(req, res) => {
     }
     try{
 
-        const hashedPassword = await bcript.hash(password, 10)
+        const hashedPassword = await bcrypt.hash(password, 10)
         const result = await pool.query(
-            'insert into users(firts_name, last_name, phone_number, login, password_hash) values ($1, $2, $3, $4, $5) returning id, first_name',
+            'insert into users(first_name, last_name, phone_number, login, password_hash) values ($1, $2, $3, $4, $5) returning id, first_name',
             [first_name, last_name, phone_number, login, hashedPassword]
         )
         res.status(201).json(result.rows[0])
@@ -57,7 +57,7 @@ app.post("/api/auth/login", async(req, res) => {
             return res.status(401).json({error: 'Неверные данные'})
         }
         const user = result.rows[0]
-        const valid = await bcript.compare(password, user.password_hash)
+        const valid = await bcrypt.compare(password, user.password_hash)
 
         if(!valid){
             return res.status(401).json({error: 'Неверные данные'})
@@ -82,4 +82,8 @@ app.post("/api/auth/login", async(req, res) => {
         console.error('ОШИБКА: ', error)
         res.status(500).json({error: error.message})
     }
+})
+
+app.listen(PORT, () =>{
+    console.log(`Server is running on pport ${PORT}`)
 })

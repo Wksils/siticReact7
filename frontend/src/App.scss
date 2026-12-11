@@ -12,8 +12,9 @@ a{
     text-decoration: none;
     color: black;
     cursor: pointer;
-}:hover{
+    &:hover{
     color: #A26100;
+}
 }
 h4{
     font-family: 'Dancing Script', sans-serif;
