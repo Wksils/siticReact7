@@ -122,6 +122,16 @@ app.get('/api/best_menu', async(req, res) =>{
     }
 })
 
+app.get('/api/reviews', async(req, res) => {
+    try{
+        const result = await pool.query('select r.text_review, u.first_name, u.last_name from reviews r left join users u on r.user_id = u.id;')
+        res.json(result.rows)
+    }
+    catch(error){
+        res.status(500).json({error:`Server error: ${error.message}`})
+    }
+})
+
 app.listen(PORT, () =>{
     console.log(`Server is running on pport ${PORT}`)
 })

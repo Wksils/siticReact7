@@ -1,0 +1,55 @@
+@use '../../style_layout.scss' as lm;
+
+.section{
+    @extend %base-layout;
+    height: 100vh;
+    background-color: #0D1518;
+    .container{
+        @include lm.container-layout-column(80%, 80%);
+        align-items: center;
+        h4{
+            color: #E3C08D;
+            font-size: 2.8rem;
+        }
+        h2{
+            color: white;
+            font-size: 3rem;
+            font-weight: 550;
+        }
+        .swiperCont {
+            width: 100%;
+            height: 60%;
+
+            --swiper-navigation-color: white;
+            --swiper-navigation-size: 40px;
+
+            :global(.swiper-button-prev),
+            :global(.swiper-button-next) {
+                color: white !important;
+                height: 40px !important;
+
+                &::after {
+                    font-size: 40px !important;
+                }
+
+                svg {
+                    height: 40px !important;
+                    width: auto !important;
+                }
+            }
+
+            .mySwiper {
+                width: 100%;
+                height: 100%;
+                .slide{
+                    @include lm.container-layout-column(100%, 100%);
+                    align-items: center;
+                    color: white;
+                    p{font-size: 2rem; width: 80%; text-align: center; font-weight: 300;}
+                    img{width: 7%; height: auto;}
+                    h3{font-weight: 550; font-size: 2.7rem;}
+                }
+            }
+        }
+    }
+}
