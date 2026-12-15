@@ -11,8 +11,8 @@ export default function App() {
         <Routes>
           <Route path='/' index element={<Page1/>}/>
         </Routes>
+        <Footer/>
       </BrowserRouter>
-      <Footer/>
     </>
   )
 }
