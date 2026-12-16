@@ -1,0 +1,42 @@
+@use '../../style_layout.scss' as lm;
+
+.section{
+    @extend %base-layout;
+    height: 110vh;
+    background-image: url('../../../assets/backP2Sect6.png');
+    background-size: cover;
+    .container{
+        @include lm.container-layout(80%, 80%);
+        align-items: end;
+        justify-content: end;
+        .menu{
+            @include lm.container-layout-column(35%, 80%);
+            background-color: white;
+            padding: 5% 3%;
+            h4{
+                color: #E3C08D;
+                font-size: 2.8rem;
+            }
+            .items{
+                @include lm.container-layout-column(100%, 75%);
+                .m_item{
+                    @include lm.container-layout-column(100%, 15%);
+                    div{
+                        @include lm.container-layout(100%, 60%);
+                        span{
+                            flex-grow: 1; 
+                            border-bottom: 1px dashed  #94a3b8; 
+                            height:50%;
+                            border-color: #E3C08D;
+                        }
+                        h3{
+                            font-size: 1.5rem;
+                        }
+                        .price{color: #E3C08D;}
+                    }
+                     p{font-size: 1.2rem; color: #808080;}
+                }
+            }
+        }
+    }
+}

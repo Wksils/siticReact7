@@ -88,7 +88,7 @@ export default function Header(){
                 <nav>
                     <img src={Photo.exoticLogo} alt="" />
                     <div className={classes.pages}>
-                        <NavLink to='/Home'>Home</NavLink>
+                        <NavLink to='/'>Home</NavLink>
                         <NavLink to='/Menu'>Our Menu</NavLink>
                         <NavLink to='/Gallery'>Gallery</NavLink>
                         <NavLink to='/AboutUs'>About Us</NavLink>

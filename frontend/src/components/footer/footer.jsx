@@ -23,7 +23,7 @@ export default function Footer(){
                                 <h3>Menu</h3>
                                 <div className={classes.line}></div>
                                 <ul>
-                                    <li><NavLink to='/Home'>Home</NavLink></li>
+                                    <li><NavLink to='/'>Home</NavLink></li>
                                     <li><NavLink to='/Menu'>Our Menu</NavLink></li>
                                     <li><NavLink to='/AboutUs'>About Us</NavLink></li>
                                     <li><NavLink to='/News'>News</NavLink></li>
