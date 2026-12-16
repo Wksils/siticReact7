@@ -1,0 +1,56 @@
+@use '../../style_layout.scss' as lm;
+
+.section{
+    @extend %base-layout;
+    height: 130vh;
+    background-color: #0B0E11;
+    .container{
+        @include lm.container-layout-column(80%, 80%);
+        align-items: center;
+        .title{
+            @include lm.container-layout(100%, 20%);
+            div{@include lm.container-layout-column(30%, 100%)}
+            h4{
+            color: #E3C08D;
+            font-size: 2.8rem;
+            }
+            h2{
+                color: white;
+                font-size: 2.8rem;
+                font-weight: 530;
+            }
+            p{
+                color: #D4D4D4;
+                line-height: 2;
+                font-size: 1.3rem;
+                width: 45%;
+            }
+        }
+        .restaurant{
+            background-image: url('../../../assets/restaurant.png');
+            background-size: cover;
+            width: 100%;
+            height: 60%;
+            clip-path: polygon(
+                0 0, 
+                calc(100% - 85px) 0, 
+                100% 85px, 
+                100% 100%, 
+                0 100%
+            );
+        }
+        .niz{
+            @include lm.container-layout(50%, 13%);
+            div{
+                @include lm.container-layout-column(40%, 100%);
+                align-items: center;
+                h3{
+                    color: #E3C08D;
+                    font-weight: 600;
+                    font-size: 4rem;
+                }
+                p{color: #D4D4D4; font-size: 1.3rem;}
+            }
+        }
+    }
+}

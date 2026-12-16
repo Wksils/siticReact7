@@ -10,7 +10,7 @@ import Section10 from '../../components/page1/section10/section10';
 export default function Page2(){
     return(
         <>
-            <Section1/>
+            <Section1 title = 'Our Menu'/>
             <Section2/>
             <Section3/>
             <Section4/>
