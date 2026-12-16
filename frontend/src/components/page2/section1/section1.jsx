@@ -1,0 +1,15 @@
+import classes from './section1.module.scss'
+import Header from '../../header/header'
+
+export default function Section1(){
+    return(
+        <>
+            <section className={classes.section}>
+                <Header/>
+                <div className={classes.container}>
+                    <h1>Our Menu</h1>
+                </div>
+            </section>
+        </>
+    )
+}

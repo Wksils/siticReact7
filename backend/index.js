@@ -141,6 +141,15 @@ app.get('/api/recipe', async(req, res) => {
     }
 })
 
+app.get('/api/special', async(req, res) => {
+    try{
+        const result = await pool.query('select * from special_offer;')
+        res.json(result.rows)
+    }catch(error){
+        res.status(500).json({error: `Server error: ${error.message}`})
+    }
+})
+
 app.listen(PORT, () =>{
     console.log(`Server is running on port ${PORT}`)
 })

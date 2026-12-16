@@ -1,0 +1,25 @@
+@use '../../style_layout.scss' as lm;
+
+.section{
+    @extend %base-layout;
+    height: 100vh;
+    background-image: url('../../../assets/backP2Sect2.png');
+    background-size: cover;
+    .container{
+        @include lm.container-layout-column(80%, 80%);
+        align-items: center;
+        color: white;
+        h4{
+            color: #E3C08D;
+            font-size: 2.8rem;
+        }
+        h2{
+            color: white;
+            font-size: 3rem;
+            font-weight: 530;
+        }
+        .cards{
+            @include lm.container-layout(100%, 70%);
+        }
+    }
+}
