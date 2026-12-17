@@ -10,6 +10,9 @@ import facebook from './assets/facebook.png'
 import insta from './assets/insta.png'
 import twitter from './assets/twitter.png'
 import ytube from './assets/ytube.png'
+import icon_item1 from './assets/icon_item1.png'
+import icon_item2 from './assets/icon_item2.png'
+import icon_item3 from './assets/icon_item3.png'
 
 export const Photo = {
     exoticLogo:exoticLogo,
@@ -23,5 +26,8 @@ export const Photo = {
     facebook:facebook,
     insta:insta,
     twitter:twitter,
-    ytube:ytube
+    ytube:ytube,
+    icon_item1:icon_item1,
+    icon_item2:icon_item2,
+    icon_item3:icon_item3
 }

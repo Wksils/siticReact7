@@ -1,0 +1,58 @@
+@use '../../style_layout.scss' as lm;
+
+.section{
+    @extend %base-layout;
+    height: 100vh;
+    background-image: url('../../../assets/backP3Sect4.png');
+    background-size: cover;
+    background-position: center;
+    .container{
+        @include lm.container-layout(80%, 80%);
+        .right{
+            width: 55%;
+            height: 100%;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            div{
+                clip-path: polygon(140px 0, 100% 0, 100% 100%, 0 100%, 0 140px);
+                height: 70%;
+                width: 100%;
+                background-image: url('../../../assets/videoP2.png');
+                background-size: cover;
+                background-position: center;
+            }
+        }
+        .left{
+            @include lm.container-layout-column(40%, 80%);
+            h4{
+                color: #E3C08D;
+                font-size: 3rem;
+            }
+            .info{
+                @include lm.container-layout-column(95%,75%);
+                .info_item{
+                    @include lm.container-layout(100%, 27%);
+                    img{
+                        width: 15%;
+                        height: auto;
+                        align-self: start;
+                    }
+                    div{
+                        align-self: end;
+                        @include lm.container-layout-column(80%, 85%);
+                        h3{
+                            color: white;
+                            font-size: 1.8rem;
+                            font-weight: 550;
+                        }
+                        p{
+                            color: #D4D4D4;
+                            font-size: 1.3rem;
+                        }
+                    }
+                }
+            }
+        }
+    }
+}
