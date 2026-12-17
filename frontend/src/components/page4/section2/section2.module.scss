@@ -1,0 +1,99 @@
+@use '../../style_layout.scss' as lm;
+
+.section{
+    @extend %base-layout;
+    height: 100vh;
+    background-image: url('../../../assets/backP4Sect2.png');
+    background-position: center;
+    background-size: cover;
+    color: white;
+    .container{
+        @include lm.container-layout(80%, 75%);
+        .left{
+            @include lm.container-layout-column(40%, 100%);
+            h4{
+                color: #E3C08D;
+                font-size: 3rem;
+            }
+            h2{
+                font-size: 3rem;
+                font-weight: 550;
+            }
+            p{color: #D4D4D4; font-size: 1.4rem;}
+            .info{
+                @include lm.container-layout-column(100%, 55%);
+                .info_item{
+                    @include lm.container-layout(100%, 30%);
+                    justify-content: flex-start;
+                    gap: 5%;
+                    img{height: 45%; width: auto;}
+                    div{
+                        @include lm.container-layout-column(80%, 60%);
+                        .first{color: white;font-size: 1.8rem;}
+                        .sec{font-size: 1.1rem;}
+                    }
+                }
+            }
+        }
+        .right{
+            width: 50%;
+            height: 100%;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            background-image: url('../../../assets/backForm2.png');
+            background-size: cover;
+            background-position: center;
+            clip-path: polygon(
+                0 0,
+                calc(100% - 105px) 0,
+                100% 105px,
+                100% 100%,
+                0 100%
+            );
+            .cont{
+                @include lm.container-layout-column(80%, 85%);
+                align-items: center;
+                h3{
+                    font-size: 2rem;
+                    font-weight: 500;
+                }
+                form{
+                    @include lm.container-layout-column(100%, 85%);
+                    align-items: center;
+                    .main{
+                        @include lm.container-layout-column(100%, 80%);
+                        input{
+                            background-color: rgba($color: #FFFFFF, $alpha: 0.1);
+                            border: 1px solid white;
+                            padding: 0 5%;
+                            height: 15%;
+                            color: white;
+                            font-size: 1.35rem;
+                            &::placeholder{
+                                color: white;
+                                font-size: 1.35rem;
+                            }
+                        }
+                        div{
+                            @include lm.container-layout(100%, 15%);
+                            input{
+                                width: 48%;
+                                height: 100%;
+                            }
+                        }
+                        .mes{height: 45%;}
+                    }
+                    button{
+                        background-color: white;
+                        color: #E3C08D;
+                        font-size: 1.3rem;
+                        width: 40%;
+                        height: 12%;
+                        border: none;
+                    }
+                }
+            }
+        }
+    }
+}

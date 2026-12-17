@@ -13,6 +13,9 @@ import ytube from './assets/ytube.png'
 import icon_item1 from './assets/icon_item1.png'
 import icon_item2 from './assets/icon_item2.png'
 import icon_item3 from './assets/icon_item3.png'
+import icon_phone from './assets/icon_phone.png'
+import icon_mail from './assets/icon_mail.png'
+import icon_location from './assets/icon_location.png'
 
 export const Photo = {
     exoticLogo:exoticLogo,
@@ -29,5 +32,8 @@ export const Photo = {
     ytube:ytube,
     icon_item1:icon_item1,
     icon_item2:icon_item2,
-    icon_item3:icon_item3
+    icon_item3:icon_item3,
+    icon_phone:icon_phone,
+    icon_mail:icon_mail,
+    icon_location:icon_location
 }

@@ -150,6 +150,20 @@ app.get('/api/special', async(req, res) => {
     }
 })
 
+app.post('/api/contact', async(req, res) => {
+    const {name, email, phone_number, subject, message} = req.body;
+    if(!name || !email || !phone_number || !message){
+        return res.status(400).json({error: 'Заполните все поля'})
+    }
+    try{
+        const result = pool.query('insert into contact_message(name, email, phone_number, subject, message) values ($1, $2, $3, $4, $5);', 
+            [name, email, phone_number, subject, message])
+        res.status(200).json(result.rows[0])
+    }catch(error){
+        res.status(500).json({error: `Server is error ${error.message}`})
+    }
+})
+
 app.listen(PORT, () =>{
     console.log(`Server is running on port ${PORT}`)
 })
