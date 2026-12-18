@@ -1,0 +1,49 @@
+@use '../../style_layout.scss' as lm;
+
+.section{
+    @extend %base-layout;
+    height: 90vh;
+    background-image: url('../../../assets/backP4Sect4.png');
+    background-position: center;
+    background-size: cover;
+    .container{
+        @include lm.container-layout(80%, 80%);
+        .right{
+            width: 55%;
+            height: 70%;
+            background-color: #C4C4C4;
+            clip-path: polygon(
+                85px 0,     
+                100% 0,    
+                100% 100%,   
+                0 100%,      
+                0 85px        
+            );
+        }
+        .left{
+            @include lm.container-layout-column(35%, 65%);
+            color: white;
+            h4{
+                color: #E3C08D;
+                font-size: 3rem;
+            }
+            h2{
+                font-weight: 550;
+                font-size: 3rem;
+            }
+            p{
+                color: #D4D4D4;
+                font-size: 1.3rem;
+            }
+            button{
+                width: 45%;
+                height: 15%;
+                font-size: 1.2rem;
+                background-color: #E3C08D;
+                color: white;
+                border: none;
+                margin-top: 10%;
+            }
+        }
+    }
+}
