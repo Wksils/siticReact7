@@ -16,6 +16,11 @@ import icon_item3 from './assets/icon_item3.png'
 import icon_phone from './assets/icon_phone.png'
 import icon_mail from './assets/icon_mail.png'
 import icon_location from './assets/icon_location.png'
+import fb from './assets/fb.png'
+import tt from './assets/tt.png'
+import inst from './assets/inst.png'
+import line from './assets/line.png'
+import yt from './assets/yt.png'
 
 export const Photo = {
     exoticLogo:exoticLogo,
@@ -35,5 +40,10 @@ export const Photo = {
     icon_item3:icon_item3,
     icon_phone:icon_phone,
     icon_mail:icon_mail,
-    icon_location:icon_location
+    icon_location:icon_location,
+    fb:fb,
+    tt:tt,
+    inst:inst,
+    line:line,
+    yt:yt
 }

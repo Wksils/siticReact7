@@ -1,0 +1,19 @@
+@use '../../style_layout.scss' as lm;
+
+.section{
+    @extend %base-layout;
+    height: 40vh;
+    background-color: #1E2123;
+    .container{
+        @include lm.container-layout(80%, 60%);
+        div{
+            height: 100%;
+            width: 1px;
+            background-color: #383A3C;
+        }
+        img{
+            width: 3.5%;
+            height: auto;
+        }
+    }
+}
